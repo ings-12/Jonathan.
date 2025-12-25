@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jonathan Brandis | 乔纳森·布兰戴斯粉丝资源站</title>
+    <!-- 引入外部资源 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#8B5A2B', // 复古棕（致敬90年代胶片色调）
+                        secondary: '#1E3A8A', // 深海蓝（呼应深海巡弋）
+                        neutral: '#F5F5F0', // 米白色背景
+                        dark: '#2A2A2A', // 深灰色文字
+                        bilibili: '#FB7299', // B站粉色
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    boxShadow: {
+                        'custom': '0 4px 20px rgba(0, 0, 0, 0.08)',
+                        'hover': '0 8px 30px rgba(0, 0, 0, 0.12)',
+                    }
+                },
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            }
+            .card-transition {
+                transition: all 0.3s ease;
+            }
+            .scroll-smooth {
+                scroll-behavior: smooth;
+            }
+        }
+        
+        /* 全局样式 */
+        body {
+            background-color: theme('colors.neutral');
+            color: theme('colors.dark');
+            scroll-behavior: smooth;
+        }
+        
+        /* 资源状态标签样式 */
+        .status-tag {
+            @apply inline-block px-2 py-1 text-xs rounded-full font-medium;
+        }
+        .status-available {
+            @apply bg-green-100 text-green-800;
+        }
+        .status-unavailable {
+            @apply bg-red-100 text-red-800;
+        }
+        .status-unknown {
+            @apply bg-yellow-100 text-yellow-800;
+        }
+        
+        /* 影集图片悬停效果 */
+        .gallery-img {
+            @apply w-full h-auto rounded-lg object-cover card-transition;
+        }
+        .gallery-img:hover {
+            @apply scale-105 shadow-hover;
+        }
+        
+        /* B站链接按钮样式 */
+        .bilibili-link {
+            @apply inline-flex items-center gap-1 px-3 py-1.5 mt-3 text-sm rounded-lg bg-bilibili/10 text-bilibili hover:bg-bilibili/20 transition-colors;
+        }
+    </style>
+</head>
+
+<body class="font-sans antialiased">
+    <!-- 导航栏 -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-sm shadow-custom">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <a href="#home" class="flex items-center gap-2">
+                    <span class="text-primary text-2xl font-serif font-semibold">Jonathan Brandis</span>
+                </a>
+                
+                <!-- 桌面端导航 -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-dark hover:text-primary transition-colors">首页</a>
+                    <a href="#movies" class="text-dark hover:text-primary transition-colors">电影资源</a>
+                    <a href="#tvshows" class="text-dark hover:text-primary transition-colors">电视剧资源</a>
+                    <a href="#documentaries" class="text-dark hover:text-primary transition-colors">纪录片/其他</a>
+                    <a href="#interviews" class="text-dark hover:text-primary transition-colors">采访/影像</a>
+                    <a href="#animation" class="text-dark hover:text-primary transition-colors">配音动画</a>
+                    <a href="#gallery" class="text-dark hover:text-primary transition-colors">影集</a>
+                </nav>
+                
+                <!-- 移动端汉堡菜单 -->
+                <button id="menuBtn" class="md:hidden text-dark text-xl">
+                    <i class="fa fa-bars"></i>
+                </button>
+            </div>
+            
+            <!-- 移动端导航菜单 -->
+            <div id="mobileMenu" class="md:hidden hidden pb-4">
+                <nav class="flex flex-col space-y-3">
+                    <a href="#home" class="text-dark hover:text-primary transition-colors py-2">首页</a>
+                    <a href="#movies" class="text-dark hover:text-primary transition-colors py-2">电影资源</a>
+                    <a href="#tvshows" class="text-dark hover:text-primary transition-colors py-2">电视剧资源</a>
+                    <a href="#documentaries" class="text-dark hover:text-primary transition-colors py-2">纪录片/其他</a>
+                    <a href="#interviews" class="text-dark hover:text-primary transition-colors py-2">采访/影像</a>
+                    <a href="#animation" class="text-dark hover:text-primary transition-colors py-2">配音动画</a>
+                    <a href="#gallery" class="text-dark hover:text-primary transition-colors py-2">影集</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- 英雄区 -->
+    <section id="home" class="relative py-20 md:py-32 bg-gradient-to-b from-secondary/5 to-neutral">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center">
+                <h1 class="text-[clamp(2.5rem,5vw,4rem)] font-serif font-semibold text-dark mb-6 text-shadow">
+                    Jonathan Brandis
+                </h1>
+                <p class="text-xl md:text-2xl text-dark/80 mb-8">
+                    乔纳森·布兰戴斯 | 粉丝资源收藏站
+                </p>
+                <p class="text-base md:text-lg text-dark/70 mb-10 max-w-2xl mx-auto">
+                    收录乔纳森·布兰戴斯的电影、电视剧、纪录片、采访、配音动画等资源
+				
+                </p>
+                <a href="#movies" class="inline-block bg-primary text-white px-8 py-3 rounded-lg font-medium hover:bg-primary/90 transition-colors shadow-custom hover:shadow-hover">
+                    浏览资源
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 电影资源 -->
+    <section id="movies" class="py-16 md:py-24">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-serif font-semibold mb-4">电影资源</h2>
+                <div class="w-20 h-1 bg-primary mx-auto"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 电影卡片 -->
+                <div class="bg-white rounded-lg shadow-custom p-6 card-transition hover:shadow-hover">
+                    <h3 class="text-xl font-semibold mb-2">窈窕淑女队</h3>
+                    <span class="status-tag status-available"></span>
+                    <a href="https://www.bilibili.com/video/BV1nx7YzxE42/?spm_id_from=333.337.search-card.all.clicks" target="_blank" class="bilibili-link">
+                        <i class="fa fa-play-circle"></i> 前往B站观看
+                    </a>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-custom p-6 card-transition hover:shadow-hover">
+                    <h3 class="text-xl font-semibold mb-2">继父2</h3>
+                    <span class="status-tag status-available"></span>
+                    <a href="https://www.bilibili.com/video/BV1bKCjBvEnK/?spm_id_from=333.1387.upload.video_card.click" target="_blank" class="bilibili-link">
+                        <i class="fa fa-play-circle"></i> 前往B站观看
+                    </a>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-custom p-6 card-transition hover:shadow-hover">
+                    <h3 class="text-xl font-semibold mb-2">无敌战将</h3>
+                    <span class="status-tag status-available"></span>
+                    <a href="https://www.bilibili.com/video/BV1LtxweXEo1/?spm_id_from=333.337.search-card.all.click" target="_blank" class="bilibili-link">
+                        <i class="fa fa-play-circle"></i> 前往B站观看
+                    </a>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-custom p-6 card-transition hover:shadow-hover">
+                    <h3 class="text-xl font-semibold mb-2">好国王温塞拉斯</h3>
+                    <span class="status-tag status-available"></span>
+                    <a href="https://www.bilibili.com/video/BV1yeCLB4E8D/?spm_id_from=333.1387.upload.video_card.click&vd_source=5f276cd724c731368692a039d8ec2800" target="_blank" class="bilibili-link">
+                        <i class="fa fa-play-circle"></i> 前往B站观看
+                    </a>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-custom p-6 card-transition hover:shadow-hover">
+                    <h3 class="text-xl font-semibold mb-2">回到大魔域</h3>
+                    <span class="status-tag status-unavailable">暂无资源</span>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-custom p-6 card-transition hover:shadow-hover">
+                    <h3 class="text-xl font-semibold mb-2">与魔鬼共骑</h3>
+                    <span class="status-tag status-available">出场片段19:33、34:11、36:19、37:25、37:55、1:23:55、1:27:57、1:30:50、1:36:35、1:47:22、1:50:22、1:52:22</span>
+                    <a href="https://www.bilibili.com/video/BV1zVM9zQEqa/?spm_id_from=333.337.search-card.all.click" target="_blank" class="bilibili-link">
+                        <i class="fa fa-play-circle"></i> 前往B站观看
+                    </a>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-custom p-6 card-transition hover:shadow-hover">
+                    <h3 class="text-xl font-semibold mb-2">天意之外</h3>
+                    <span class="status-tag status-unavailable">暂无资源</span>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-custom p-6 card-transition hover:shadow-hover">
+                    <h3 class="text-xl font-semibold mb-2">best friends，dark secrets fall into darkness</h3>
+                    <span class="status-tag status-available"></span>
+                    <a href="https://www.bilibili.com/video/BV1aFCjBzEJL/?spm_id_from=333.1387.upload.video_card.click" target="_blank" class="bilibili-link">
+                        <i class="fa fa-play-circle"></i> 前往B站观看
+                    </a>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-custom p-6 card-transition hover:shadow-hover">
+                    <h3 class="text-xl font-semibold mb-2">The slainesville boys(执导)</h3>
+                    <span class="status-tag status-available"></span>
+                    <a href="https://www.bilibili.com/video/BV1W9k6BoEVp/?spm_id_from=333.1387.upload.video_card.click" target="_blank" class="bilibili-link">
+                        <i class="fa fa-play-circle"></i> 前往B站观看
+                    </a>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-custom p-6 card-transition hover:shadow-hover">
+                    <h3 class="text-xl font-semibold mb-2">her last chance</h3>
+                    <span class="status-tag status-available"></span>
+                    <a href="https://www.bilibili.com/video/BV1VTy7BmEaw/?spm_id_from=333.1387.homepage.video_card.click" target="_blank" class="bilibili-link">
+                        <i class="fa fa-play-circle"></i> 前往B站观看
+                    </a>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-custom p-6 card-transition hover:shadow-hover">
+                    <h3 class="text-xl font-semibold mb-2">自由之狮</h3>
+                    <span class="status-tag status-available"></span>
+                    <a href="https://www.bilibili.com/video/BV1M8yGB4EM3/?spm_id_from=333.1387.upload.video_card.click&vd_source=5f276cd724c731368692a039d8ec2800" target="_blank" class="bilibili-link">
+                        <i class="fa fa-play-circle"></i> 前往B站观看
+                    </a>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-custom p-6 card-transition hover:shadow-hover">
+                    <h3 class="text-xl font-semibold mb-2">生不如死</h3>
+                    <span class="status-tag status-unavailable">暂无资源</span>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-custom p-6 card-transition hover:shadow-hover">
+                    <h3 class="text-xl font-semibold mb-2">小丑回魂</h3>
+                    <span class="status-tag status-available"></span>
+                    <a href="https://www.bilibili.com/video/BV1FMy5BnEcu/?spm_id_from=333.337.search-card.all.click&vd_source=5f276cd724c731368692a039d8ec2800" target="_blank" class="bilibili-link">
+                        <i class="fa fa-play-circle"></i> 前往B站观看
+                    </a>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-custom p-6 card-transition hover:shadow-hover">
+                    <h3 class="text-xl font-semibold mb-2">鬼爸爸</h3>
+                    <span class="status-tag status-unavailable">暂无资源</span>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-custom p-6 card-transition hover:shadow-hover">
+                    <h3 class="text-xl font-semibold mb-2">Pros and Cons</h3>
+                    <span class="status-tag status-available"></span>
+                    <a href="https://www.bilibili.com/video/BV1Xgy7ByE4i?spm_id_from=333.788.recommend_more_video.-1&trackid=web_related_0.router-related-2206146-8qdn5.1764746801326.690&vd_source=5f276cd724c731368692a039d8ec2800" target="_blank" class="bilibili-link">
+                        <i class="fa fa-play-circle"></i> 前往B站观看
+                    </a>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-custom p-6 card-transition hover:shadow-hover">
+                    <h3 class="text-xl font-semibold mb-2">the wrong guys</h3>
+                    <span class="status-tag status-available"></span>
+                    <a href="https://www.bilibili.com/video/BV1ebyEBHE8f/?spm_id_from=333.1387.homepage.video_card.click" target="_blank" class="bilibili-link">
+                        <i class="fa fa-play-circle"></i> 前往B站观看
+                    </a>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-custom p-6 card-transition hover:shadow-hover">
+                    <h3 class="text-xl font-semibold mb-2">mystery magical special</h3>
+                    <span class="status-tag status-unavailable">暂无资源</span>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-custom p-6 card-transition hover:shadow-hover">
+                    <h3 class="text-xl font-semibold mb-2">格拉梅西公园111号</h3>
+                    <span class="status-tag status-available"></span>
+                    <a href="https://www.bilibili.com/video/BV1NaygB7EdE/?spm_id_from=333.1387.upload.video_card.click&vd_source=5f276cd724c731368692a039d8ec2800" target="_blank" class="bilibili-link">
+                        <i class="fa fa-play-circle"></i> 前往B站观看
+                    </a>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-custom p-6 card-transition hover:shadow-hover">
+                    <h3 class="text-xl font-semibold mb-2">Our shining moment</h3>
+                    <span class="status-tag status-available"></span>
+                    <a href="https://www.bilibili.com/video/BV1EFy7BpEF6/?spm_id_from=333.1387.upload.video_card.click" target="_blank" class="bilibili-link">
+                        <i class="fa fa-play-circle"></i> 前往B站观看
+                    </a>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-custom p-6 card-transition hover:shadow-hover">
+                    <h3 class="text-xl font-semibold mb-2">Two.Came.Back.1997</h3>
+                    <span class="status-tag status-available"></span>
+                    <a href="https://www.bilibili.com/video/BV1SQHZzJEY6?spm_id_from=333.788.recommend_more_video.2&trackid=web_related_0.router-related-2206146-n6d7k.1764746142866.609&vd_source=5f276cd724c731368692a039d8ec2800" target="_blank" class="bilibili-link">
+                        <i class="fa fa-play-circle"></i> 前往B站观看
+                    </a>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-custom p-6 card-transition hover:shadow-hover">
+                    <h3 class="text-xl font-semibold mb-2">Home free</h3>
+                    <span class="status-tag status-unknown">不清楚是电影还是电视剧</span>
+                    <a href="https://www.bilibili.com/video/BV1GtyjB5Ee5/?spm_id_from=333.337.search-card.all.click&vd_source=5f276cd724c731368692a039d8ec2800" target="_blank" class="bilibili-link">
+                        <i class="fa fa-play-circle"></i> 前往B站查看
+                    </a>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-custom p-6 card-transition hover:shadow-hover">
+                    <h3 class="text-xl font-semibold mb-2">逃命杀手2004</h3>
+                    <span class="status-tag status-available"></span>
+                    <a href="https://www.bilibili.com/video/BV1tQ2xBiE3x/?spm_id_from=333.1387.homepage.video_card.click" target="_blank" class="bilibili-link">
+                        <i class="fa fa-play-circle"></i> 前往B站观看
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 电视剧资源 -->
+    <section id="tvshows" class="py-16 md:py-24 bg-white/50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-serif font-semibold mb-4">电视剧资源</h2>
+                <div class="w-20 h-1 bg-primary mx-auto"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 电视剧卡片 -->
+                <div class="bg-white rounded-lg shadow-custom p-6 card-transition hover:shadow-hover">
+                    <h3 class="text-xl font-semibold mb-2">闪电侠</h3>
+                    <span class="status-tag status-available"></span>
+                    <a href="https://www.bilibili.com/video/BV1DGCCBLEPx/?spm_id_from=333.1387.upload.video_card.click&vd_source=5f276cd724c731368692a039d8ec2800" target="_blank" class="bilibili-link">
+                        <i class="fa fa-play-circle"></i> 前往B站观看
+                    </a>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-custom p-6 card-transition hover:shadow-hover">
+                    <h3 class="text-xl font-semibold mb-2">深海巡弋</h3>
+                    <span class="status-tag status-available"></span>
+                    <a href="https://www.bilibili.com/video/BV1oGkCBHEnK/?spm_id_from=333.337.search-card.all.click" target="_blank" class="bilibili-link">
+                        <i class="fa fa-play-circle"></i> 前往B站观看
+                    </a>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-custom p-6 card-transition hover:shadow-hover">
+                    <h3 class="text-xl font-semibold mb-2">异形国度</h3>
+                    <span class="status-tag status-available"></span>
+                    <a href="https://www.bilibili.com/video/BV1UoCaB1ECG/?spm_id_from=333.1387.upload.video_card.click&vd_source=5f276cd724c731368692a039d8ec2800" target="_blank" class="bilibili-link">
+                        <i class="fa fa-play-circle"></i> 前往B站观看
+                    </a>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-custom p-6 card-transition hover:shadow-hover">
+                    <h3 class="text-xl font-semibold mb-2">纯真年代第一季</h3>
+                    <span class="status-tag status-unavailable">暂无资源</span>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-custom p-6 card-transition hover:shadow-hover">
+                    <h3 class="text-xl font-semibold mb-2">who's the boss</h3>
+                    <span class="status-tag status-unavailable">暂无资源</span>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-custom p-6 card-transition hover:shadow-hover">
+                    <h3 class="text-xl font-semibold mb-2">欢乐满屋</h3>
+                    <span class="status-tag status-available">在第二季十一集中出场</span>
+                    <a href="https://www.bilibili.com/video/BV1tsyhBkEgQ?spm_id_from=333.788.videopod.episodes&vd_source=5f276cd724c731368692a039d8ec2800&p=33" target="_blank" class="bilibili-link">
+                        <i class="fa fa-play-circle"></i> 前往B站观看
+                    </a>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-custom p-6 card-transition hover:shadow-hover">
+                    <h3 class="text-xl font-semibold mb-2">只此一生</h3>
+                    <span class="status-tag status-unavailable">暂无资源</span>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-custom p-6 card-transition hover:shadow-hover">
+                    <h3 class="text-xl font-semibold mb-2">洛城法网第二季</h3>
+                    <span class="status-tag status-unavailable">暂无资源</span>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-custom p-6 card-transition hover:shadow-hover">
+                    <h3 class="text-xl font-semibold mb-2">不要把蟒蛇带进屋</h3>
+                    <span class="status-tag status-available"></span>
+                    <a href="https://www.bilibili.com/video/BV1ceCFBGEPM?spm_id_from=333.788.recommend_more_video.1&trackid=web_related_0.router-related-2206146-n6d7k.1764747114556.33&vd_source=5f276cd724c731368692a039d8ec2800
+" target="_blank" class="bilibili-link">
+                        <i class="fa fa-play-circle"></i> 前往B站观看
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 纪录片及其他资源 -->
+    <section id="documentaries" class="py-16 md:py-24">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-serif font-semibold mb-4">纪录片及其他资源</h2>
+                <div class="w-20 h-1 bg-primary mx-auto"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 纪录片卡片 -->
+                <div class="bg-white rounded-lg shadow-custom p-6 card-transition hover:shadow-hover">
+                    <h3 class="text-xl font-semibold mb-2">masters of lllusion the wizards of special effects</h3>
+                    <p class="text-sm text-dark/70 mb-2">幻术大师：特效奇才</p>
+                    <span class="status-tag status-available"></span>
+                    <a href="https://www.bilibili.com/video/BV1Q7krBgEpo/?spm_id_from=333.1387.upload.video_card.click&vd_source=5f276cd724c731368692a039d8ec2800" target="_blank" class="bilibili-link">
+                        <i class="fa fa-play-circle"></i> 前往B站观看
+                    </a>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-custom p-6 card-transition hover:shadow-hover">
+                    <h3 class="text-xl font-semibold mb-2">sea quest-Jonathan brandis ADR Audio Sessions</h3>
+                    <p class="text-sm text-dark/70 mb-2">《海洋探险》—乔纳森·布兰戴斯配音录音会</p>
+                    <span class="status-tag status-available"></span>
+                    <a href="https://www.bilibili.com/video/BV1vGkrByEMn/?spm_id_from=333.1387.upload.video_card.click" target="_blank" class="bilibili-link">
+                        <i class="fa fa-play-circle"></i> 前往B站观看
+                    </a>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-custom p-6 card-transition hover:shadow-hover">
+                    <h3 class="text-xl font-semibold mb-2">kid90</h3>
+                    <span class="status-tag status-available"></span>
+                    <a href="https://www.bilibili.com/video/BV1Jg41157cD/?spm_id_from=333.337.search-card.all.click&vd_source=5f276cd724c731368692a039d8ec2800" target="_blank" class="bilibili-link">
+                        <i class="fa fa-play-circle"></i> 前往B站观看
+                    </a>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-custom p-6 card-transition hover:shadow-hover">
+                    <h3 class="text-xl font-semibold mb-2">好莱坞与梦碎大道</h3>
+                    <p class="text-sm text-dark/70 mb-2">一集迷你纪录片</p>
+                    <span class="status-tag status-available"></span>
+                    <a href="https://www.bilibili.com/video/BV1MNxZzxESb/?spm_id_from=333.337.search-card.all.click&vd_source=5f276cd724c731368692a039d8ec2800" target="_blank" class="bilibili-link">
+                        <i class="fa fa-play-circle"></i> 前往B站观看
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 采访以及其他 -->
+    <section id="interviews" class="py-16 md:py-24 bg-white/50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-serif font-semibold mb-4">采访以及其他影像</h2>
+                <div class="w-20 h-1 bg-primary mx-auto"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 采访卡片 -->
+                <div class="bg-white rounded-lg shadow-custom p-6 card-transition hover:shadow-hover">
+                    <h3 class="text-lg font-semibold mb-2">18岁的乔纳森·布兰迪斯--里吉斯和凯西·李主持的节目采访</h3>
+                    <span class="status-tag status-available"></span>
+                    <a href="https://www.bilibili.com/video/BV1LiYJedEdb/?spm_id_from=333.1387.favlist.content.click&vd_source=5f276cd724c731368692a039d8ec2800" target="_blank" class="bilibili-link">
+                        <i class="fa fa-play-circle"></i> 前往B站观看
+                    </a>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-custom p-6 card-transition hover:shadow-hover">
+                    <h3 class="text-lg font-semibold mb-2">乔纳森布兰戴斯1993年深海巡弋采访</h3>
+                    <span class="status-tag status-available"></span>
+                    <a href="https://www.bilibili.com/video/BV1ZtTkzUEkB?spm_id_from=333.788.recommend_more_video.2&trackid=web_related_0.router-related-2206146-8k2m6.1764746074956.301&vd_source=5f276cd724c731368692a039d8ec2800" target="_blank" class="bilibili-link">
+                        <i class="fa fa-play-circle"></i> 前往B站观看
+                    </a>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-custom p-6 card-transition hover:shadow-hover">
+                    <h3 class="text-lg font-semibold mb-2">乔纳森.布兰戴斯关于《窈窕淑女队》的一则采访</h3>
+                    <span class="status-tag status-available"></span>
+                    <a href="https://www.bilibili.com/video/BV1Sz4y1G7dc?spm_id_from=333.788.recommend_more_video.6&trackid=web_related_0.router-related-2206146-n7lrp.1764746082261.842&vd_source=5f276cd724c731368692a039d8ec2800" target="_blank" class="bilibili-link">
+                        <i class="fa fa-play-circle"></i> 前往B站观看
+                    </a>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-custom p-6 card-transition hover:shadow-hover">
+                    <h3 class="text-lg font-semibold mb-2">【节目】乔纳森.布兰戴斯在线为大家表演吃蟋蟀</h3>
+                    <span class="status-tag status-available"></span>
+                    <a href="https://www.bilibili.com/video/BV1ph4y157KA?spm_id_from=333.788.recommend_more_video.0&trackid=web_related_0.router-related-2206146-5nk2d.1764746110128.388&vd_source=5f276cd724c731368692a039d8ec2800" target="_blank" class="bilibili-link">
+                        <i class="fa fa-play-circle"></i> 前往B站观看
+                    </a>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-custom p-6 card-transition hover:shadow-hover">
+                    <h3 class="text-lg font-semibold mb-2">【采访】1995年采访 应该是跟深海巡弋有关</h3>
+                    <span class="status-tag status-available"></span>
+                    <a href="https://www.bilibili.com/video/BV1MJUgBcEM4/?spm_id_from=333.337.top_right_bar_window_custom_collection.content.click&vd_source=5f276cd724c731368692a039d8ec2800" target="_blank" class="bilibili-link">
+                        <i class="fa fa-play-circle"></i> 前往B站观看
+                    </a>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-custom p-6 card-transition hover:shadow-hover">
+                    <h3 class="text-lg font-semibold mb-2">【采访】Jonathan Brandis Seaquest Interview DSV 2032 Lucas Wolenczak</h3>
+                    <span class="status-tag status-available"></span>
+                    <a href="https://www.bilibili.com/video/BV1mfCaB5Eid?spm_id_from=333.788.recommend_more_video.1&trackid=web_related_0.router-related-2206146-hhltv.1764746590952.913&vd_source=5f276cd724c731368692a039d8ec2800" target="_blank" class="bilibili-link">
+                        <i class="fa fa-play-circle"></i> 前往B站观看
+                    </a>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-custom p-6 card-transition hover:shadow-hover">
+                    <h3 class="text-lg font-semibold mb-2">【节目】Jonathan Brandis - MMC 嘉宾日环节 - 1993</h3>
+                    <span class="status-tag status-available"></span>
+                    <a href="https://www.bilibili.com/video/BV1Gik6BuEi7?spm_id_from=333.788.recommend_more_video.1&trackid=web_related_0.router-related-2206146-hhltv.1764746606639.899&vd_source=5f276cd724c731368692a039d8ec2800" target="_blank" class="bilibili-link">
+                        <i class="fa fa-play-circle"></i> 前往B站观看
+                    </a>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-custom p-6 card-transition hover:shadow-hover">
+                    <h3 class="text-lg font-semibold mb-2">【其他】It's Jonathan Brandis from Seaquest</h3>
+                    <span class="status-tag status-available"></span>
+                    <a href="https://www.bilibili.com/video/BV1XzULBQEZv?spm_id_from=333.788.recommend_more_video.0&trackid=web_related_0.router-related-2206146-rwzvg.1764746670066.67&vd_source=5f276cd724c731368692a039d8ec2800" target="_blank" class="bilibili-link">
+                        <i class="fa fa-play-circle"></i> 前往B站观看
+                    </a>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-custom p-6 card-transition hover:shadow-hover">
+                    <h3 class="text-lg font-semibold mb-2">【采访】MTV 海滩屋空手道集</h3>
+                    <span class="status-tag status-available"></span>
+                    <a href="https://www.bilibili.com/video/BV1K8ygBUEkM?spm_id_from=333.788.recommend_more_video.7&trackid=web_related_0.router-related-2206146-btjvp.1764746757838.910&vd_source=5f276cd724c731368692a039d8ec2800
+" target="_blank" class="bilibili-link">
+                        <i class="fa fa-play-circle"></i> 前往B站观看
+                    </a>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-custom p-6 card-transition hover:shadow-hover">
+                    <h3 class="text-lg font-semibold mb-2">【广告短片】雨中的孩子</h3>
+                    <span class="status-tag status-available"></span>
+                    <a href="https://www.bilibili.com/video/BV1aFCjBzEra?spm_id_from=333.788.recommend_more_video.0&trackid=web_related_0.router-related-2206146-j9vhc.1764746979834.981&vd_source=5f276cd724c731368692a039d8ec2800" target="_blank" class="bilibili-link">
+                        <i class="fa fa-play-circle"></i> 前往B站观看
+                    </a>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-custom p-6 card-transition hover:shadow-hover">
+                    <h3 class="text-lg font-semibold mb-2">【节目】1995 年 9 月 18 日乔纳森·布兰迪斯做客深夜节目</h3>
+                    <span class="status-tag status-available"></span>
+                    <a href="https://www.bilibili.com/video/BV1C2kfB5Eva?spm_id_from=333.788.recommend_more_video.-1&trackid=web_related_0.router-related-2206146-5l4x4.1764747052370.587&vd_source=5f276cd724c731368692a039d8ec2800" target="_blank" class="bilibili-link">
+                        <i class="fa fa-play-circle"></i> 前往B站观看
+                    </a>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-custom p-6 card-transition hover:shadow-hover">
+                    <h3 class="text-lg font-semibold mb-2">【客串】jonathan brandis in Between the sheets</h3>
+                    <span class="status-tag status-available"></span>
+                    <a href="https://www.bilibili.com/video/BV1mJUgBFErz/?spm_id_from=333.337.search-card.all.click&vd_source=5f276cd724c731368692a039d8ec2800" target="_blank" class="bilibili-link">
+                        <i class="fa fa-play-circle"></i> 前往B站观看
+                    </a>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-custom p-6 card-transition hover:shadow-hover">
+                    <h3 class="text-lg font-semibold mb-2">【影像】Hi I'm jonathan brandis</h3>
+                    <span class="status-tag status-available"></span>
+                    <a href="https://www.bilibili.com/video/BV1Th3VzfEEY/?spm_id_from=333.337.search-card.all.click&vd_source=5f276cd724c731368692a039d8ec2800" target="_blank" class="bilibili-link">
+                        <i class="fa fa-play-circle"></i> 前往B站观看
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 配音动画 -->
+    <section id="animation" class="py-16 md:py-24">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-serif font-semibold mb-4">配音动画</h2>
+                <div class="w-20 h-1 bg-primary mx-auto"></div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-2xl mx-auto">
+                <!-- 动画卡片 -->
+                <div class="bg-white rounded-lg shadow-custom p-6 card-transition hover:shadow-hover">
+                    <h3 class="text-xl font-semibold mb-2">阿拉丁</h3>
+                    <span class="status-tag status-available">暂无资源</span>
+                   
+                    
+                    </a>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-custom p-6 card-transition hover:shadow-hover">
+                    <h3 class="text-xl font-semibold mb-2">阿拉丁第二季</h3>
+                    <span class="status-tag status-available">出场集数为1.6.7角色为莫桑拉斯</span>
+                    <a href="https://www.bilibili.com/bangumi/play/ss48840?spm_id_from=333.337.0.0" target="_blank" class="bilibili-link">
+                        <i class="fa fa-play-circle"></i> 前往B站观看
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 影集 -->
+    <section id="gallery" class="py-16 md:py-24 bg-white/50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-serif font-semibold mb-4">Jonathan brandis图集</h2>
+                <div class="w-20 h-1 bg-primary mx-auto"></div>
+                <p class="mt-4 text-dark/70">“你永远年轻.”</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+                <!-- 影集均来源于网络 以及搬运 -->
+              <div class="overflow-hidden rounded-lg">
+                  <img src="https://a.imgckr.com/2025/12/25/YLsHU.jpg" alt="Jonathan Brandis 影像2" class="gallery-img h-64 object-cover">>
+              </div>
+                
+                <div class="overflow-hidden rounded-lg">
+                    <img src="https://a.imgckr.com/2025/12/25/YLrea.jpg" alt="Jonathan Brandis 影像3" class="gallery-img h-64 object-cover">
+                </div>
+                <div class="overflow-hidden rounded-lg">
+                    <img src="https://a.imgckr.com/2025/12/25/YLTQg.jpg" alt="Jonathan Brandis 影像4" class="gallery-img h-64 object-cover">
+                </div>
+                <div class="overflow-hidden rounded-lg">
+                    <img src="https://a.imgckr.com/2025/12/25/YLe6X.jpg" alt="Jonathan Brandis 影像5" class="gallery-img h-64 object-cover">
+                </div>
+                <div class="overflow-hidden rounded-lg">
+                    <img src="https://a.imgckr.com/2025/12/25/YLO8m.jpg" alt="Jonathan Brandis 影像6" class="gallery-img h-64 object-cover">
+                </div>
+                <div class="overflow-hidden rounded-lg">
+                    <img src="https://a.imgckr.com/2025/12/25/YLLch.jpg" alt="Jonathan Brandis 影像7" class="gallery-img h-64 object-cover">
+                </div>
+                <div class="overflow-hidden rounded-lg">
+                    <img src="https://a.imgckr.com/2025/12/25/YLuNL.jpg" alt="Jonathan Brandis 影像8" class="gallery-img h-64 object-cover">
+                </div>
+				<div class="overflow-hidden rounded-lg">
+				    <img src=" https://a.imgckr.com/2025/12/25/YLjaf.jpg" alt="Jonathan Brandis 影像8" class="gallery-img h-64 object-cover">
+				</div>
+				<div class="overflow-hidden rounded-lg">
+				    <img src="https://a.imgckr.com/2025/12/25/YLXA7.jpg" alt="Jonathan Brandis 影像8" class="gallery-img h-64 object-cover">
+				</div>
+				<div class="overflow-hidden rounded-lg">
+				    <img src="https://a.imgckr.com/2025/12/25/YLvZn.jpg"  alt="Jonathan Brandis 影像8" class="gallery-img h-64 object-cover">
+				</div>
+				<div class="overflow-hidden rounded-lg">
+				    <img src=" https://a.imgckr.com/2025/12/25/YLYE5.jpg" alt="Jonathan Brandis 影像8" class="gallery-img h-64 object-cover">
+				</div>
+				<div class="overflow-hidden rounded-lg">
+				    <img src='https://a.imgckr.com/2025/12/25/YLUe0.jpg'  alt="Jonathan Brandis 影像12" class="gallery-img h-64 object-cover">
+				</div>
+				<div class="overflow-hidden rounded-lg">
+				    <img src='https://a.imgckr.com/2025/12/25/YLBcF.jpg'  alt="Jonathan Brandis 影像8" class="gallery-img h-64 object-cover">
+				</div>
+				<div class="overflow-hidden rounded-lg">
+				    <img src="https://a.imgckr.com/2025/12/25/Y3kMd.jpg"  alt="Brandis 影像8 "  class="gallery-img h-64 object-cover">
+				</div>
+				<div class="overflow-hidden rounded-lg">
+				    <img src="https://a.imgckr.com/2025/12/25/Y3Sav.jpg"" alt=" Brandis 影像8" class="gallery-img h-64 object-cover">
+				</div>
+				<div class="overflow-hidden rounded-lg">
+				    <img src="https://a.imgckr.com/2025/12/25/Y3QAK.jpg" alt="Jonathan Brandis 影像16" class="gallery-img h-64 object-cover">
+				</div>
+				<div class="overflow-hidden rounded-lg">
+				<img src=" https://a.imgckr.com/2025/12/25/Y3xCC.jpg" alt="Jonathan Brandis 影像17" class="gallery-img h-64 object-cover">
+				</div>
+				<div class="overflow-hidden rounded-lg">
+                <img src="https://a.imgckr.com/2025/12/25/YLoNG.jpg" alt="Jonathan Brandis 影像18" class="gallery-img h-64 object-cover">
+                </div>
+				<div class="overflow-hidden rounded-lg">
+				<img src="https://a.imgckr.com/2025/12/25/YLPXR.jpg" alt="Jonathan Brandis 影像19" class="gallery-img h-64 object-cover">
+				</div>
+				<div class="overflow-hidden rounded-lg">
+				<img src="https://a.imgckr.com/2025/12/25/YLR1J.jpg" alt="Jonathan Brandis 影像20" class="gallery-img h-64 object-cover">
+				</div>
+				<div class="overflow-hidden rounded-lg">
+				<img src="https://a.imgckr.com/2025/12/25/YLzZM.jpg" alt="Jonathan Brandis 影像21" class="gallery-img h-64 object-cover">
+				</div>
+            </div>
+            
+            <div class="mt-8 text-center">
+                <p class="text-sm text-dark/60">注：以上图片均来源于网络、以及粉丝搬运</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h3 class="text-xl font-serif font-semibold mb-4">Jonathan Brandis 粉丝资源站</h3>
+                <p class="text-white/70 mb-6">本网站为粉丝非盈利性质收藏站，仅用于纪念乔纳森·布兰戴斯<br>所有资源链接均指向B站，版权归原作者所有</p>                <div class="flex justify-center space-x-4 mb-8">
+                    <a href="#home" class="text-white/70 hover:text-white transition-colors">
+                        <i class="fa fa-arrow-up"></i> 返回顶部
+                    </a>
+                </div>
+                <p class="text-white/50 text-sm">© 2025 Jonathan Brandis 粉丝资源站 | 设计与开发：粉丝自制</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // 移动端菜单切换
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            // 切换图标
+            const icon = menuBtn.querySelector('i');
+            if (icon.classList.contains('fa-bars')) {
+                icon.classList.replace('fa-bars', 'fa-times');
+            } else {
+                icon.classList.replace('fa-times', 'fa-bars');
+            }
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                // 关闭移动端菜单
+                if (!mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                    const icon = menuBtn.querySelector('i');
+                    icon.classList.replace('fa-times', 'fa-bars');
+                }
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80, // 减去导航栏高度
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // 导航栏滚动效果
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('shadow-md');
+                header.classList.remove('shadow-custom');
+            } else {
+                header.classList.remove('shadow-md');
+                header.classList.add('shadow-custom');
+            }
+        });
+        
+        // B站链接新窗口打开提示
+        document.querySelectorAll('.bilibili-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                // 可选：添加点击反馈
+                this.classList.add('bg-bilibili/30');
+                setTimeout(() => {
+                    this.classList.remove('bg-bilibili/30');
+                }, 200);
+            });
+        });
+    </script>
+</body>
+</html>
